@@ -46,13 +46,13 @@ export function getGitHubCopilotChatHeaders(
   };
 }
 
-function getRuntimePlatform(): string {
+export function getRuntimePlatform(): string {
   return typeof process !== "undefined" && typeof process.platform === "string"
     ? process.platform
     : "unknown";
 }
 
-function getRuntimeArch(): string {
+export function getRuntimeArch(): string {
   return typeof process !== "undefined" && typeof process.arch === "string"
     ? process.arch
     : "unknown";

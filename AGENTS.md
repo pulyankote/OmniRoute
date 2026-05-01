@@ -416,6 +416,38 @@ Request middleware including `promptInjectionGuard.ts`.
 
 ---
 
+## Known Issues & Fixes
+
+### Browser Bundle Error: `(0, o.arch) is not a function`
+
+**Symptom**: After `git pull origin main` and rebuilding (especially Docker), the dashboard throws:
+
+```
+Uncaught (in promise) TypeError: (0, o.arch) is not a function
+```
+
+**Root Cause**: `open-sse/config/providerRegistry.ts` imports `{ platform, arch } from "os"` at the top level. When Next.js bundles this for the browser, webpack (per `next.config.mjs` fallback) resolves `os` to `false`, making `arch`/`platform` undefined.
+
+**Fix**:
+
+1. Remove `import { platform, arch } from "os"` from `providerRegistry.ts`
+2. Export `getRuntimePlatform` and `getRuntimeArch` from `open-sse/config/providerHeaderProfiles.ts`
+3. Use those safe helpers (they check `typeof process !== "undefined"`) in `mapStainlessOs()` and `mapStainlessArch()`
+
+**Re-applying after `git pull`**:
+
+```bash
+# Option 1: Use the patch (if committed)
+git am /tmp/omniroute-os-arch-fix.patch
+
+# Option 2: Run the fix script
+bash scripts/reapply-os-arch-fix.sh
+
+# Option 3: See detailed steps in docs/fix-os-arch-browser-error.md
+```
+
+---
+
 ## Subdirectory AGENTS.md Files
 
 - **[`open-sse/AGENTS.md`](open-sse/AGENTS.md)** — Streaming engine, request pipeline, handlers, and executors
