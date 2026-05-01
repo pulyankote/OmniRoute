@@ -181,6 +181,12 @@ const nextConfig = {
         tls: false,
         crypto: false,
         process: false,
+        os: false,
+      };
+      // Also alias node:os to empty stub for webpack
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        os: false,
       };
     }
     return config;
