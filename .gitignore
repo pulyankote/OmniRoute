@@ -183,3 +183,4 @@ bun.lock
 
 # Private environment variables for .http-client
 http-client.private.env.json
+!docs/fix-os-arch-browser-error.md
